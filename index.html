@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff8ed" />
+    <meta name="description" content="Pixel Prompt, le jeu où les mots de Mistral deviennent des sorts. Un prototype pixel art jouable au clavier ou au tactile." />
+    <title>Pixel Prompt — Le chat qui répare le monde avec des mots</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <button class="brand" type="button" data-action="home" aria-label="Retour à l’accueil Pixel Prompt">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>MISTRAL</strong><small>ARCADE LAB</small></span>
+        </button>
+        <div class="topbar-actions">
+          <span class="prototype-label">PROTOTYPE · WEB</span>
+          <button class="icon-button" type="button" data-action="help" aria-label="Comment jouer" title="Comment jouer">?</button>
+          <button class="icon-button sound-button" type="button" data-action="sound" aria-label="Couper le son" title="Couper le son"><span id="sound-icon">♪</span></button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home-screen" class="screen home-screen" aria-labelledby="home-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="live-dot"></span> LE CHAT PIXEL A BESOIN DE TOI</p>
+              <h1 id="home-title">LE PROMPT<br /><span>DEVIENT</span><br />UN SORT<span class="title-dot">.</span></h1>
+              <p class="hero-description">Attrape les tokens. Remets les mots dans le bon ordre.<br class="desktop-break" /> Répare un monde un peu trop imaginatif.</p>
+              <div class="hero-actions">
+                <button class="button button-primary button-large" type="button" data-action="play">Jouer à la campagne <span aria-hidden="true">↗</span></button>
+                <button class="button button-secondary button-large" type="button" data-action="rush"><span class="rush-icon" aria-hidden="true">ϟ</span> Mode Rush</button>
+              </div>
+              <div class="hero-meta" aria-label="Caractéristiques du jeu">
+                <span><b>03</b> ateliers</span><span><b>∞</b> hallucinations</span><span><b>01</b> chat très sérieux</span>
+              </div>
+            </div>
+            <div class="hero-art" aria-label="Le chat pixel de Mistral dans son atelier de tokens">
+              <div class="art-grid" aria-hidden="true"></div>
+              <div class="art-orbit orbit-one" aria-hidden="true"></div>
+              <div class="art-orbit orbit-two" aria-hidden="true"></div>
+              <div class="floating-token token-float-one">miaou<span>✦</span></div>
+              <div class="floating-token token-float-two">token<span>◆</span></div>
+              <div class="floating-token token-float-three">prompt<span>●</span></div>
+              <div class="hero-cat-wrap" id="hero-cat" aria-hidden="true"></div>
+              <div class="art-caption"><span class="caption-line"></span> GARDIEN DE L’ATELIER DES TOKENS <span class="caption-line"></span></div>
+              <div class="art-sticker">100% CHAT<br /><span>0% CHAUSSETTE</span></div>
+            </div>
+          </div>
+
+          <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>ATTRAPE LES MOTS</span><i>✦</i><span>REMETS LES TOKENS EN ORDRE</span><i>✦</i><span>RÉPARE LE MONDE</span><i>✦</i><span>ATTRAPE LES MOTS</span><i>✦</i><span>REMETS LES TOKENS EN ORDRE</span><i>✦</i><span>RÉPARE LE MONDE</span><i>✦</i></div></div>
+
+          <section class="level-section" aria-labelledby="level-title">
+            <div class="section-heading"><div><p class="eyebrow">CHOISIS TON TERRAIN DE JEU</p><h2 id="level-title">Trois ateliers. Zéro prompt ennuyeux.</h2></div><p>Ton avance est sauvegardée dans ce navigateur.</p></div>
+            <div id="level-list" class="level-list"></div>
+          </section>
+
+          <section class="how-strip" aria-label="Les règles en trois étapes">
+            <article><span class="step-number">01</span><div><h3>Explore</h3><p>Déplace le chat avec les flèches ou le pad tactile.</p></div><span class="step-icon" aria-hidden="true">⌁</span></article>
+            <article><span class="step-number">02</span><div><h3>Assemble</h3><p>Clique les tokens dans l’ordre pour écrire ton sort.</p></div><span class="step-icon" aria-hidden="true">✦</span></article>
+            <article><span class="step-number">03</span><div><h3>Répare</h3><p>Rejoins la machine et exécute le bon prompt.</p></div><span class="step-icon" aria-hidden="true">↗</span></article>
+          </section>
+        </section>
+
+        <section id="game-screen" class="screen game-screen" aria-labelledby="game-title" hidden>
+          <div class="game-heading">
+            <div><button class="back-button" type="button" data-action="home">← <span>Quitter</span></button><p class="eyebrow" id="game-mode-label">CAMPAGNE · ATELIER 01</p><h1 id="game-title">La porte boudeuse</h1></div>
+            <div class="game-heading-stats"><div class="heading-stat"><span>SCORE</span><strong id="header-score">00000</strong></div><div class="heading-stat rush-stat" id="rush-stat" hidden><span>TEMPS</span><strong id="header-timer">01:00</strong></div><button class="button button-small button-secondary" type="button" data-action="restart">↻ Recommencer</button></div>
+          </div>
+
+          <div class="game-layout">
+            <section class="board-panel" aria-label="Plateau de jeu">
+              <div class="panel-topline"><span><i class="status-light"></i> ATELIER <b id="board-level-number">01</b> / 03</span><span id="board-status">À TOI DE JOUER</span></div>
+              <div class="board-scroll"><div id="board" class="board" role="grid" aria-label="Grille de l’atelier"></div></div>
+              <div class="board-legend"><span><i class="legend-dot legend-player"></i> Toi</span><span><i class="legend-dot legend-token"></i> Token</span><span><i class="legend-dot legend-bug"></i> Bug</span><span><i class="legend-dot legend-goal"></i> Machine</span><span class="legend-tip">Un token invisible ? <b>Miaou !</b></span></div>
+              <div id="message" class="message-console" role="status" aria-live="polite"><span class="message-avatar" id="message-avatar" aria-hidden="true"></span><p id="message-text"></p><span class="message-caret" aria-hidden="true">▌</span></div>
+            </section>
+
+            <aside class="game-sidebar">
+              <section class="mission-card"><div class="sidebar-label"><span>TA MISSION</span><span id="mission-number">01</span></div><h2 id="mission-title">La porte boudeuse</h2><p id="mission-objective"></p><div class="mission-progress"><span id="mission-progress-text">0 / 3 tokens</span><div class="progress-track"><i id="mission-progress-bar"></i></div></div></section>
+
+              <section class="prompt-card"><div class="sidebar-label"><span>TON PROMPT</span><span class="tiny-label">CLIQUE POUR RETIRER</span></div><div id="prompt-slots" class="prompt-slots" aria-label="Prompt en cours"></div><div class="prompt-actions"><button class="button button-primary" type="button" data-action="submit">Exécuter le prompt <span>↗</span></button><div><button class="text-button" type="button" data-action="undo">↶ Annuler</button><button class="text-button" type="button" data-action="clear">Effacer</button></div></div></section>
+
+              <section class="inventory-card"><div class="sidebar-label"><span>TOKENS RÉCUPÉRÉS</span><span id="inventory-count">0</span></div><div id="inventory" class="inventory"><p class="inventory-empty">Explore l’atelier pour ramasser des mots.</p></div><p class="inventory-hint">Astuce : les touches <kbd>1</kbd>–<kbd>9</kbd> ajoutent aussi les tokens.</p></section>
+
+              <section class="powers-card"><div class="sidebar-label"><span>POUVOIRS FÉLINS</span><span>✦</span></div><div class="power-buttons"><button id="meow-button" class="power-button" type="button" data-action="meow"><span class="power-icon">♬</span><span><b>Miaou</b><small id="meow-status">Révéler les tokens · Espace</small></span></button><button id="dash-button" class="power-button" type="button" data-action="dash"><span class="power-icon">ϟ</span><span><b>Dash</b><small id="dash-status">Armer · puis une direction</small></span></button></div></section>
+            </aside>
+          </div>
+
+          <div class="mobile-controls" aria-label="Contrôles tactiles"><div class="dpad"><button type="button" data-direction="up" class="dpad-up" aria-label="Haut">↑</button><button type="button" data-direction="left" class="dpad-left" aria-label="Gauche">←</button><button type="button" data-direction="down" class="dpad-down" aria-label="Bas">↓</button><button type="button" data-direction="right" class="dpad-right" aria-label="Droite">→</button></div><div class="mobile-control-copy"><b>À TOI DE JOUER</b><span>Flèches / WASD pour bouger<br />Maj + flèche pour dasher</span></div><button class="button button-primary" type="button" data-action="meow">♬ Miaou</button></div>
+          <div class="keyboard-help"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> se déplacer</span><span><kbd>ESPACE</kbd> miaou</span><span><kbd>ENTRÉE</kbd> exécuter</span><span><kbd>MAJ</kbd> + flèche dash</span></div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>PIXEL PROMPT <i>×</i> MISTRAL ARCADE LAB</span><span>Un prototype indépendant inspiré de l’univers Mistral AI.</span><button type="button" data-action="help">Comment jouer ↗</button></footer>
+    </div>
+
+    <div id="modal-backdrop" class="modal-backdrop" hidden>
+      <section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="Fermer">×</button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
